@@ -1,6 +1,6 @@
 # Customer Churn Prediction with Scikit-learn
 
-This repository documents and reproduces a supervised machine-learning experiment for customer churn prediction using the IBM Telco Customer Churn dataset. Multiple classification algorithms were tested, evaluated against stratified holdout data, and compared on average precision (AP), ROC-AUC, recall, precision, and F1.
+This repository documents and reproduces a supervised machine-learning experiment for customer churn prediction using the IBM Telco Customer Churn dataset. Multiple classification algorithms were trained and compared, with Gradient Boosting selected as the best-performing model in the reported run.
 
 ## Results Summary
 
@@ -19,41 +19,41 @@ Best model: Gradient Boosting
 | Holdout recall | 0.5241 |
 | Holdout F1 | 0.5895 |
 
-The default decision threshold gives the highest observed accuracy. The tuned threshold in `artifacts/metrics_summary.json` increases recall to 0.7059, which is useful when the business priority is to identify churners even at the cost of precision.
+The default decision threshold gives the highest observed accuracy. The tuned threshold in `artifacts/metrics_summary.json` increases recall to 0.7059, which is useful when the business priority is identifying more at-risk customers.
 
 ## Repository Structure
 
 ```text
 customer-churn-prediction/
-├── README.md
-├── LICENSE
-├── CITATION.cff
-├── requirements.txt
-├── pyproject.toml
-├── .gitignore
-├── .github/workflows/ci.yml
-├── artifacts/
-│   ├── best_churn_pipeline.joblib
-│   ├── metrics_summary.json
-│   └── model_comparison_results.csv
-├── docs/
-│   ├── academic_report.md
-│   └── model_card.md
-├── notebooks/
-│   └── customer_churn_model_selection_colab.ipynb
-├── reports/figures/
-│   ├── best_model_performance_curves.png
-│   └── holdout_metrics_comparison.png
-├── src/churn_model/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── data.py
-│   ├── evaluation.py
-│   ├── predict.py
-│   └── train.py
-└── tests/
-    ├── test_artifacts.py
-    └── test_metrics.py
+|-- README.md
+|-- LICENSE
+|-- CITATION.cff
+|-- requirements.txt
+|-- pyproject.toml
+|-- .gitignore
+|-- .github/workflows/ci.yml
+|-- artifacts/
+|   |-- best_churn_pipeline.joblib
+|   |-- metrics_summary.json
+|   `-- model_comparison_results.csv
+|-- docs/
+|   |-- academic_report.md
+|   `-- model_card.md
+|-- notebooks/
+|   `-- customer_churn_model_selection_colab.ipynb
+|-- reports/figures/
+|   |-- best_model_performance_curves.png
+|   `-- holdout_metrics_comparison.png
+|-- src/churn_model/
+|   |-- __init__.py
+|   |-- config.py
+|   |-- data.py
+|   |-- evaluation.py
+|   |-- predict.py
+|   `-- train.py
+`-- tests/
+    |-- test_artifacts.py
+    `-- test_metrics.py
 ```
 
 ## Quick Start
@@ -84,7 +84,7 @@ pytest
 
 ## Methods
 
-The experiment used a scikit-learn pipeline with median imputation and standard scaling for numeric variables, most-frequent imputation and one-hot encoding for categorical variables, stratified train–test split (80–20), and holdout evaluation on the test fold.
+The experiment used a scikit-learn pipeline with median imputation and standard scaling for numeric variables, most-frequent imputation and one-hot encoding for categorical variables, stratified train-test splitting, and five-fold stratified cross-validation.
 
 Models compared:
 
@@ -101,13 +101,18 @@ Models compared:
 - Histogram gradient boosting
 - Multilayer perceptron
 
-The primary ranking metric was average precision because the churn class is imbalanced. Accuracy is reported, but it should not be used alone because a model can obtain acceptable accuracy while missing most churners.
+The primary ranking metric was average precision because the churn class is imbalanced. Accuracy is reported, but it should not be used alone because a model can obtain acceptable accuracy while missing many churners.
 
 ## Figures
 
-![Holdout metrics by model](reports/figures/holdout_metrics_comparison.png)
+![Holdout metrics by model](./reports/figures/holdout_metrics_comparison.png)
 
-![Best model performance curves](reports/figures/best_model_performance_curves.png)
+![Best model performance curves](./reports/figures/best_model_performance_curves.png)
+
+If these figures do not render on GitHub, confirm that the files were uploaded at:
+
+- `reports/figures/holdout_metrics_comparison.png`
+- `reports/figures/best_model_performance_curves.png`
 
 ## Improvement Roadmap
 
