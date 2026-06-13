@@ -105,9 +105,11 @@ The primary ranking metric was average precision because the churn class is imba
 
 ## Figures
 
-![Holdout metrics by model](./reports/figures/holdout_metrics_comparison.png)
+<img width="5400" height="1500" alt="best_model_performance_curves" src="https://github.com/user-attachments/assets/44a78747-023a-426b-9b5d-0fcfec8d70cc" />
 
-![Best model performance curves](./reports/figures/best_model_performance_curves.png)
+
+<img width="3300" height="2100" alt="holdout_metrics_comparison" src="https://github.com/user-attachments/assets/aabc4c76-188f-40a3-a099-de4d97235f5a" />
+
 
 If these figures do not render on GitHub, confirm that the files were uploaded at:
 
