@@ -3,10 +3,10 @@ title: Customer Churn Prediction with Scikit-learn
 message: If you use this repository, please cite it using the metadata in this file.
 type: software
 authors:
-  - family-names: El Hadaramy
-    given-names: Mouhamed Lemin Abodurahmane
+  - family-names: Zeyn
+    given-names: Project Author
 year: 2026
-repository-code: https://github.com/zainmouhamed456-hub/customer-churn-prediction
+repository-code: https://github.com/your-username/customer-churn-prediction
 abstract: A reproducible scikit-learn model-selection study for customer churn prediction on the IBM Telco Customer Churn dataset.
 keywords:
   - customer churn
