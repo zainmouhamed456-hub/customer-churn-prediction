@@ -1,6 +1,6 @@
 # Customer Churn Prediction with Scikit-learn
 
-This repository documents and reproduces a supervised machine-learning experiment for customer churn prediction using the IBM Telco Customer Churn dataset. Multiple classification algorithms were trained and compared, with Gradient Boosting selected as the best-performing model in the reported run.
+This repository documents and reproduces a supervised machine-learning experiment for customer churn prediction using the IBM Telco Customer Churn dataset. Multiple classification algorithms were tested, evaluated against stratified holdout data, and compared on average precision (AP), ROC-AUC, recall, precision, and F1.
 
 ## Results Summary
 
@@ -19,7 +19,7 @@ Best model: Gradient Boosting
 | Holdout recall | 0.5241 |
 | Holdout F1 | 0.5895 |
 
-The default decision threshold gives the highest observed accuracy. The tuned threshold in `artifacts/metrics_summary.json` increases recall to 0.7059, which is useful when the business priority is identifying more at-risk customers.
+The default decision threshold gives the highest observed accuracy. The tuned threshold in `artifacts/metrics_summary.json` increases recall to 0.7059, which is useful when the business priority is to identify churners even at the cost of precision.
 
 ## Repository Structure
 
@@ -84,7 +84,7 @@ pytest
 
 ## Methods
 
-The experiment used a scikit-learn pipeline with median imputation and standard scaling for numeric variables, most-frequent imputation and one-hot encoding for categorical variables, stratified train-test splitting, and five-fold stratified cross-validation.
+The experiment used a scikit-learn pipeline with median imputation and standard scaling for numeric variables, most-frequent imputation and one-hot encoding for categorical variables, stratified train–test split (80–20), and holdout evaluation on the test fold.
 
 Models compared:
 
@@ -101,7 +101,7 @@ Models compared:
 - Histogram gradient boosting
 - Multilayer perceptron
 
-The primary ranking metric was average precision because the churn class is imbalanced. Accuracy is reported, but it should not be used alone because a model can obtain acceptable accuracy while missing many churners.
+The primary ranking metric was average precision because the churn class is imbalanced. Accuracy is reported, but it should not be used alone because a model can obtain acceptable accuracy while missing most churners.
 
 ## Figures
 
@@ -122,4 +122,3 @@ Recommended next experiments:
 ## Data Source
 
 The notebook reads the IBM Telco Customer Churn CSV from IBM's public GitHub sample dataset repository. The dataset is not committed directly here to avoid unnecessary duplication.
-
